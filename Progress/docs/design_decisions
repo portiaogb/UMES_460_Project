@@ -1,0 +1,41 @@
+# Design Decisions
+This page explains the reasoning behind key choices in the project.
+
+## Data cleaning
+Cleaning means fixing problems in the data before a model learns from it, since a model learns whatever is in the data, including mistakes. 
+Here, the main problem was impossible zeros (such as insulin = 0), which really meant missing values. See [missingvalues.md](missingvalues.md).
+
+## A. Why recall instead of accuracy?
+About **35%** of patients are diabetic and **65%** are not. Because of this imbalance, accuracy is misleading.
+**Example with 100 patients (35 diabetic, 65 not):**
+
+| Model | Accuracy | Recall | Precision | Problem |
+|---|---|---|---|---|
+| Flag no one | 65% | 0% | — | Misses every sick patient |
+| Flag everyone | 35% | 100% | 35% | Two out of three flags are false alarms |
+
+- **Accuracy:** out of everyone, how many were predicted correctly?
+- **Recall:** out of the truly diabetic patients, how many were caught?
+- **Precision:** out of the flagged patients, how many were truly diabetic?
+
+A screening tool's job is to **catch sick people**, since a missed patient going home thinking they're fine is harmful. 
+  So recall is the main metric. Precision is tracked too, because a model that flags everyone isn't useful either.
+
+## B. Why these two baselines?
+A score only means something when it's compared with simpler options. Each baseline answers a different question.
+    
+**1. Majority class (always predicts "not diabetic")**
+- **Question:** did the model learn *anything*?
+- It's the floor: the score you get without using any measurements. A working model must exceed it.
+- It catches a broken model, since a model that fails to learn often falls back to predicting the most common answer.
+- It shows why accuracy is misleading: 65% accuracy, but 0% recall.
+
+**2. Glucose rule (flag anyone with glucose ≥ 140 mg/dL)**
+- **Question:** does the model beat *what doctors already do*?
+- 140 mg/dL is a real clinical cutoff for impaired glucose tolerance, so a doctor could apply this rule by hand.
+- This comparison answers the research question. If the model can't beat it, it isn't adding real value.
+
+## C. Why score the baselines before training?
+- **It sets the bar honestly.** The target is fixed before seeing any model results, so the comparison can't be chosen to make the model look good.
+- **It checks the data steps.** The majority class scoring exactly 65% accuracy confirmed that the split kept the right diabetic share.
+- **It shows how hard the problem is.** The glucose rule alone catches half of diabetic patients, so the model has a real bar to exceed.
