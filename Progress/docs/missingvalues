@@ -37,7 +37,7 @@ for c in zero_cols:
 ## D. The trade-off
 Median imputation gives every patient with a missing value the same guess, which hides real differences between people. About half the patients end up with the identical Insulin value, whether or not they are diabetic. That makes Insulin a **weaker clue** for the model, since for those patients it can't tell diabetic and non-diabetic people apart.
 
-**Effect on the model:** TBD
+**Effect on the model:** The model gave Insulin a weight of −0.03, essentially zero, compared with 1.13 for Glucose and 0.73 for BMI. This is consistent with median imputation making Insulin a weak clue. SkinThickness, which was 30% imputed, also received a near-zero weight (−0.09). {edit:03/12/2026}
 
 ## E. Possible improvements/Other methods to handle missing values
 - Drop Insulin entirely and check whether the results change.
