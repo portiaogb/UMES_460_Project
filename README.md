@@ -28,4 +28,4 @@ Full details are in the **[final report](Progress/FINAL_REPORT.md)**.
 
 **Requirements** (preinstalled in Colab): Python, pandas, NumPy, scikit-learn, matplotlib.
 
-**Data source:** Pima Indians Diabetes Database (Smith et al., 1988), loaded from a public copy at https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
+**Data source:** Pima Indians Diabetes Database (Smith et al., 1988), originally from the National Institute of Diabetes and Digestive and Kidney Diseases. The notebook loads a public copy (a plain CSV with no header row): https://raw.githubusercontent.com/jbrownlee/Datasets/master/pima-indians-diabetes.data.csv
