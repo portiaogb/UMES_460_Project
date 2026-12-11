@@ -137,8 +137,6 @@ The majority class reaches 65% accuracy while catching no diabetic patients, whi
 
 Lowering the cutoff raised recall from 0.55 to 0.82 while precision stayed about the same (0.595 to 0.589).
 
-![Recall–precision trade-off on the validation set](figures/cutoff_tradeoff.png)
-
 ### 4.3 Final results (test set, 116 patients)
 
 | Method | Recall | Precision | Accuracy |
@@ -147,16 +145,12 @@ Lowering the cutoff raised recall from 0.55 to 0.82 while precision stayed about
 | Glucose ≥ 140 | 0.46 | 0.76 | 0.76 |
 | **Logistic regression (cutoff 0.32)** | **0.68** | **0.70** | **0.78** |
 
-![Test results: model vs. baselines](figures/test_results.png)
-
 **Confusion matrix (model, test set):**
 
 | | Model flagged | Model not flagged |
 |---|---|---|
 | Truly diabetic (41) | 28 caught | 13 missed |
 | Truly not diabetic (75) | 12 false alarms | 63 correctly cleared |
-
-![Confusion matrix](figures/confusion_matrix.png)
 
 **Against the success criterion:**
 
@@ -178,8 +172,6 @@ Lowering the cutoff raised recall from 0.55 to 0.82 while precision stayed about
 | Insulin | −0.03 |
 | Blood pressure | −0.04 |
 | Skin thickness | −0.09 |
-
-![Feature weights](figures/feature_weights.png)
 
 Glucose is the strongest predictor, which is consistent with diabetes being diagnosed using blood glucose. BMI and number of pregnancies also contribute. Insulin, blood pressure and skin thickness have weights close to zero, meaning the model barely uses them. For insulin, this is likely because almost half its values were filled with the same median, which makes it a weak clue. Skin thickness likely overlaps with BMI, which takes most of the credit. Weights show what the model uses to predict, not what causes diabetes.
 
