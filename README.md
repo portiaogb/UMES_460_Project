@@ -7,7 +7,7 @@ This project tests whether a logistic regression model using 8 routine health me
 
 **Main result (test set, 116 patients):** the model caught **68%** of diabetic patients compared with **46%** for the glucose rule, but did not reach the 80% goal and had slightly lower precision (0.70 vs. 0.76).
 
-Full details are in the **[final report](Progress/FINAL_REPORT.md)**.
+Full details and updated work from in class feedback are in the **[final report](Progress/FINAL_REPORT.md)**.
 
 ## Repository contents
 
