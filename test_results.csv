@@ -1,0 +1,4 @@
+method,recall,precision,accuracy
+Majority class,0.0,0.0,0.6466
+Glucose >= 140,0.4634,0.76,0.7586
+Logistic regression (cutoff 0.32),0.6829,0.7,0.7845
